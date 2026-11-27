@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doorbreaker — Black Friday Deal Finder</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, found and price-checked by hand on 27 November 2026, each with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">%</span>
+      <div>
+        <h1>Doorbreaker</h1>
+        <p class="tagline">Black Friday deal finder — every price read at the store or in a named deals source, then checked again before it is listed here.</p>
+      </div>
+    </div>
+    <div class="head-stats" id="headStats"></div>
+  </div>
+</header>
+
+<main id="app">
+  <section class="controls" aria-label="Search and filters">
+    <label class="search-box">
+      <span class="search-label">Search deals</span>
+      <input id="searchInput" type="search" placeholder="Try “headphones”, “OLED”, “air fryer”…" autocomplete="off">
+    </label>
+    <div class="filter-row">
+      <div class="filter-group" id="categoryFilters" role="group" aria-label="Filter by category"></div>
+    </div>
+    <div class="filter-row">
+      <label class="select-wrap">Store
+        <select id="storeSelect"></select>
+      </label>
+      <label class="select-wrap">At least this much off
+        <select id="discountSelect">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="35">35% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="select-wrap">Verdict
+        <select id="verdictSelect">
+          <option value="all">All verdicts</option>
+          <option value="true-low">True lows only</option>
+          <option value="strong">Strong prices and up</option>
+          <option value="fair">Fair or better</option>
+        </select>
+      </label>
+      <label class="select-wrap">Sort by
+        <select id="sortSelect">
+          <option value="score">Best deal first</option>
+          <option value="discount">Biggest % off</option>
+          <option value="savings">Biggest $ saved</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section id="listView">
+    <p class="result-count" id="resultCount"></p>
+    <div class="deal-grid" id="dealGrid"></div>
+    <p class="empty-note" id="emptyNote" hidden>No deal matches that combination. Loosen a filter — the good stuff is still here.</p>
+  </section>
+
+  <section id="detailView" hidden></section>
+
+  <footer class="site-foot">
+    <h2>How to read the verdicts</h2>
+    <ul class="verdict-legend">
+      <li><span class="badge badge-true-low">True low</span> The source tracking this product says this is its lowest price yet, or it matches a known record low.</li>
+      <li><span class="badge badge-strong">Strong price</span> A genuinely good price: a deep cut, or the best price seen this season, even if it is not a record.</li>
+      <li><span class="badge badge-fair">Fair</span> A real discount, but this product has been this cheap before, or the cut is modest. Fine if you need it now.</li>
+      <li><span class="badge badge-inflated">Thin sale</span> The “sale” is mostly theatre: a small cut off an inflated usual price, or a price seen lower earlier this year.</li>
+    </ul>
+    <p class="foot-note">Prices were read on Friday 27 November 2026 (US Eastern) at the store or in the deals source named on each card, and the arithmetic on every card is the site’s own: discount = (usual − sale) ÷ usual. Prices move fast on Black Friday — the store link on each card is the live one. Doorbreaker is an independent finder; store names belong to their owners.</p>
+  </footer>
+</main>
+
+<script type="module" src="finder.js"></script>
+</body>
+</html>
